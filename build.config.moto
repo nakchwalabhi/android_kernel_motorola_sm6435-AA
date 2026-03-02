@@ -1,1 +1,16 @@
 apply_defconfig_fragment ${KERNEL_DIR}/arch/${ARCH}/configs/vendor/ext_config/moto_fragment.config
+
+# Apply the platform-level Motorola config (e.g. moto-parrot.config)
+_MOTO_PLATFORM_CONFIG=${KERNEL_DIR}/arch/${ARCH}/configs/vendor/ext_config/moto-${MSM_ARCH}.config
+if [ -f "${_MOTO_PLATFORM_CONFIG}" ]; then
+	apply_defconfig_fragment ${_MOTO_PLATFORM_CONFIG}
+fi
+
+# Apply the device-specific Motorola config when MMI_PRODUCT_NAME is set
+# (e.g. moto-parrot-mumba.config for the Moto G57 Power)
+if [ -n "${MMI_PRODUCT_NAME}" ]; then
+	_MOTO_DEVICE_CONFIG=${KERNEL_DIR}/arch/${ARCH}/configs/vendor/ext_config/moto-${MSM_ARCH}-${MMI_PRODUCT_NAME}.config
+	if [ -f "${_MOTO_DEVICE_CONFIG}" ]; then
+		apply_defconfig_fragment ${_MOTO_DEVICE_CONFIG}
+	fi
+fi

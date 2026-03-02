@@ -273,6 +273,10 @@ def define_parrot():
         "monai": [
         # keep sorted
         ],
+        "mumba": [
+        # keep sorted
+        # Motorola G57 Power (SM6435 / Snapdragon 4 Gen 2 AE) device modules
+        ],
     }
 
     kernel_vendor_cmdline_extras = ["bootconfig"]
